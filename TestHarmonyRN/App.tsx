@@ -3,7 +3,7 @@
  * 基于 React Native Codegen + HarmonyOS TurboModule 实现的简易计算器
  */
 
-import React, {useState} from 'react';
+import React, { useState } from 'react';
 import {
   Platform,
   SafeAreaView,
@@ -15,7 +15,7 @@ import {
   View,
 } from 'react-native';
 
-import {Colors} from 'react-native/Libraries/NewAppScreen';
+import { Colors } from 'react-native/Libraries/NewAppScreen';
 
 type Operator = '+' | '-' | '×' | '÷' | null;
 
@@ -161,18 +161,25 @@ function App(): JSX.Element {
   const calcBg = isDarkMode ? '#1c1c1e' : '#f2f2f7';
 
   return (
-    <SafeAreaView style={[styles.safeArea, {backgroundColor: bg}]}>
+    <SafeAreaView style={[styles.safeArea, { backgroundColor: bg }]}>
       <StatusBar
         barStyle={isDarkMode ? 'light-content' : 'dark-content'}
         backgroundColor={bg}
       />
-      <View style={[styles.container, {backgroundColor: calcBg}]}>
+      <View style={[styles.container, { backgroundColor: calcBg }]}>
         {/* 标题 */}
-        <Text style={[styles.title, {color: isDarkMode ? '#fff' : '#000'}]}>
+        <Text style={[styles.title, { color: isDarkMode ? '#fff' : '#000' }]}>
           HarmonyOS Codegen 计算器
         </Text>
         <Text style={styles.subtitle}>
           {isHarmony ? '✅ 运行于 HarmonyOS TurboModule' : '🔧 Mock 模式（非 Harmony 平台）'}
+        </Text>
+
+        <Text style={styles.subtitle}>
+          运行平台: <Text style={styles.subtitle}>{Platform.OS}</Text>
+        </Text>
+        <Text style={styles.subtitle}>
+          系统版本: <Text style={styles.subtitle}>{Platform.Version}</Text>
         </Text>
 
         {/* 显示区 */}
@@ -275,21 +282,21 @@ function CalcButton({
   const bgColor = active
     ? '#fff'
     : type === 'operator'
-    ? '#ff9f0a'
-    : type === 'equals'
-    ? '#30d158'
-    : type === 'function'
-    ? '#636366'
-    : '#48484a';
+      ? '#ff9f0a'
+      : type === 'equals'
+        ? '#30d158'
+        : type === 'function'
+          ? '#636366'
+          : '#48484a';
 
   const textColor = active ? '#ff9f0a' : '#fff';
 
   return (
     <TouchableOpacity
-      style={[styles.button, {backgroundColor: bgColor}]}
+      style={[styles.button, { backgroundColor: bgColor }]}
       onPress={onPress}
       activeOpacity={0.7}>
-      <Text style={[styles.buttonText, {color: textColor}]}>{label}</Text>
+      <Text style={[styles.buttonText, { color: textColor }]}>{label}</Text>
     </TouchableOpacity>
   );
 }
